@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurture | The Science of Parenting</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- Configuration & API ---
+        const CONFIG = {
+            API_KEY: "ungtepkuejhuwhxbxbpq",
+            API_ANON: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVuZ3RlcGt1ZWpodXdoeGJ4YnBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5NDk3OTQsImV4cCI6MjA5MDUyNTc5NH0.1Mep27t5p9mr15EYfYzYc86bcVSCEN9IJh4Yr_rtf3c"
+        };
+
+        // --- Icons Helper ---
+        const Icon = ({ name, size = 20, className = "" }) => {
+            useEffect(() => { lucide.createIcons(); }, []);
+            return <i data-lucide={name} style={{ width: size, height: size }} className={className}></i>;
+        };
+
+        const App = () => {
+            const [view, setView] = useState({ page: 'home', sub: null });
+
+            const navigate = (page, sub = null) => {
+                window.scrollTo(0, 0);
+                setView({ page, sub });
+            };
+
+            // --- Content Modules ---
+
+            const SleepTrainingData = [
+                {
+                    id: 'ferber',
+                    name: 'Ferber Method',
+                    type: 'Graduated Extinction',
+                    difficulty: 'High',
+                    timeframe: '3–7 Nights',
+                    summary: 'The most researched method in pediatric sleep medicine.',
+                    howTo: 'Place baby down awake. Leave. Return at set intervals (3, 5, 10 mins) to provide verbal comfort for 1 minute. Do not pick up. Repeat until asleep.',
+                    pros: ['Rapid results', 'Predictable structure', 'Maintains parental presence'],
+                    cons: ['High crying intensity initially', 'Emotionally draining for parents'],
+                    science: 'Uses $Operant Conditioning$. The infant learns that crying does not result in the reward (being picked up), leading to the extinction of the "signaling" behavior in favor of self-soothing.'
+                },
+                {
+                    id: 'chair',
+                    name: 'The Chair Method',
+                    type: 'Fading Method',
+                    difficulty: 'Medium',
+                    timeframe: '2–3 Weeks',
+                    summary: 'A gentler, slower transition for separation-sensitive infants.',
+                    howTo: 'Sit in a chair next to the crib until the baby falls asleep. Every 3 nights, move the chair further toward the door until you are out of the room.',
+                    pros: ['Low separation anxiety', 'Parent is present for comfort'],
+                    cons: ['Very slow progress', 'Presence can be over-stimulating for some babies'],
+                    science: 'Relies on $Stimulus Control$. We are slowly removing the parental stimulus required for sleep onset, allowing the brain to gradually accept the crib as a solitary sleep environment.'
+                }
+            ];
+
+            const NutritionData = {
+                infantSafety: {
+                    zeroToSix: {
+                        title: '0–6 Months: Liquid Gold Only',
+                        danger: 'Water Intoxication (Hyponatremia)',
+                        details: 'Infant kidneys are immature. Excess water flushes out sodium. Sodium levels below $135 mmol/L$ cause brain cells to swell. Symptoms: Irritability, seizures, coma.',
+                        instruction: 'Exclusive breastmilk or formula only. No water, juice, or tea.'
+                    },
+                    sixToTwelve: {
+                        title: '6–12 Months: High-Stakes Exclusions',
+                        hazards: [
+                            { name: 'Honey', risk: 'Infant Botulism', why: 'Spores of $Clostridium botulinum$ germinate in the immature gut, releasing neurotoxins that paralyze the respiratory system.' },
+                            { name: 'Cow Milk (Whole)', risk: 'Renal Stress', why: 'Too high in protein and minerals for infant kidneys. Lacks iron, leading to potential intestinal bleeding and anemia.' },
+                            { name: 'Salt', risk: 'Kidney Damage', why: 'Babies require < 1g/day. Excess salt causes permanent renal scarring.' }
+                        ]
+                    }
+                },
+                meals: [
+                    { 
+                        title: 'Iron-First Beef & Sweet Potato', 
+                        nutrients: 'Heme-Iron, Vitamin A', 
+                        bio: 'Heme-iron from beef is absorbed at a rate of 15-35%, compared to only 2-20% for plant-based iron.' 
+                    },
+                    { 
+                        title: 'Avocado & Sardine Mash', 
+                        nutrients: 'DHA, Vitamin D, Protein', 
+                        bio: 'DHA is essential for $Myelination$—the coating of nerve fibers in the brain that accelerates signal speed.' 
+                    }
+                ]
+            };
+
+            // --- Page Templates ---
+
+            const HomeView = () => (
+                <div className="max-w-4xl mx-auto px-6 py-12 animate-fade-in">
+                    <div className="text-center mb-16">
+                        <div className="inline-flex items-center justify-center w-20 h-20 bg-indigo-600 text-white rounded-[2rem] shadow-xl mb-6">
+                            <Icon name="baby" size={40} />
+                        </div>
+                        <h1 className="text-5xl font-extrabold text-slate-900 tracking-tight mb-4">Nurture.</h1>
+                        <p className="text-lg text-slate-500 max-w-xl mx-auto font-medium leading-relaxed">
+                            Science-backed guidance for your baby's first 365 days. No guesswork. Just evidence.
+                        </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-8">
+                        <NavCard 
+                            title="Sleep Training" 
+                            desc="Deep-dives into behavioral sleep protocols." 
+                            icon="moon" color="text-indigo-600"
+                            onClick={() => navigate('sleep-training')}
+                        />
+                        <NavCard 
+                            title="Responsive Care" 
+                            desc="Biological sleep norms and co-regulation." 
+                            icon="heart" color="text-rose-500"
+                            onClick={() => navigate('no-sleep-training')}
+                        />
+                        <NavCard 
+                            title="Starting Solids" 
+                            desc="Nutrition lab and safety criticals." 
+                            icon="utensils" color="text-emerald-500"
+                            onClick={() => navigate('solids')}
+                        />
+                        <NavCard 
+                            title="Sleep Regressions" 
+                            desc="The timeline of developmental shifts." 
+                            icon="clock" color="text-blue-500"
+                            onClick={() => navigate('regressions')}
+                        />
+
+                        {/* Premium Section */}
+                        <div 
+                            className="md:col-span-2 mt-4 bg-slate-900 rounded-[3rem] p-10 text-white relative overflow-hidden group cursor-pointer"
+                            onClick={() => navigate('premium')}
+                        >
+                            <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:scale-110 transition-transform">
+                                <Icon name="star" size={150} />
+                            </div>
+                            <div className="relative z-10">
+                                <div className="flex items-center gap-2 mb-4">
+                                    <span className="px-3 py-1 bg-indigo-500 rounded-full text-[10px] font-black tracking-widest uppercase">Premium Access</span>
+                                </div>
+                                <h2 className="text-3xl font-bold mb-4">Nurture Pro Membership</h2>
+                                <p className="text-slate-400 mb-8 max-w-lg leading-relaxed">Unlock 24/7 pediatric nurse chat, custom allergen trackers, and deep-dive video masterclasses on toddler behavior.</p>
+                                <button className="bg-white text-slate-900 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-indigo-400 hover:text-white transition-all">Go Pro — $12.99 / Month</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const SleepTrainingView = () => (
+                <div className="max-w-3xl mx-auto px-6 py-12 animate-fade-in">
+                    <BackButton onClick={() => navigate('home')} />
+                    <h2 className="text-4xl font-black text-slate-900 mb-4 tracking-tight">The Sleep Training Lab</h2>
+                    <p className="text-slate-500 mb-12 font-medium">Independent sleep is a developmental milestone. Here are the structured methods to support it.</p>
+                    
+                    <div className="space-y-10">
+                        {SleepTrainingData.map(method => (
+                            <div key={method.id} className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-sm">
+                                <div className="flex justify-between items-start mb-6">
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-slate-900 mb-1">{method.name}</h3>
+                                        <span className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">{method.type}</span>
+                                    </div>
+                                    <div className="text-right">
+                                        <div className="text-[10px] font-black text-slate-400 uppercase">Difficulty</div>
+                                        <div className="text-sm font-bold text-slate-900">{method.difficulty}</div>
+                                    </div>
+                                </div>
+
+                                <div className="p-5 bg-slate-50 rounded-2xl mb-8 border border-slate-100">
+                                    <h4 className="text-xs font-black uppercase text-slate-400 mb-2">How to do it</h4>
+                                    <p className="text-sm text-slate-700 leading-relaxed">{method.howTo}</p>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 gap-6 mb-8">
+                                    <div>
+                                        <h4 className="text-[10px] font-black uppercase text-emerald-500 mb-3 tracking-widest">The Pros</h4>
+                                        <ul className="space-y-2">
+                                            {method.pros.map((p, i) => <li key={i} className="text-xs text-slate-600 flex gap-2"><Icon name="check-circle-2" size={14} className="text-emerald-500"/> {p}</li>)}
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 className="text-[10px] font-black uppercase text-rose-500 mb-3 tracking-widest">The Cons</h4>
+                                        <ul className="space-y-2">
+                                            {method.cons.map((c, i) => <li key={i} className="text-xs text-slate-600 flex gap-2"><Icon name="x-circle" size={14} className="text-rose-400"/> {c}</li>)}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div className="pt-6 border-t border-slate-50">
+                                    <div className="flex items-center gap-2 mb-2">
+                                        <Icon name="microscope" size={16} className="text-indigo-400" />
+                                        <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-widest">The Science</h4>
+                                    </div>
+                                    <p className="text-xs text-slate-500 italic leading-relaxed">{method.science}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+
+            const NutritionView = () => (
+                <div className="max-w-3xl mx-auto px-6 py-12 animate-fade-in">
+                    <BackButton onClick={() => navigate('home')} />
+                    <h2 className="text-4xl font-black text-slate-900 mb-4 tracking-tight">Nutrition Lab</h2>
+                    <p className="text-slate-500 mb-12 font-medium">From the first drop of water to the first spoon of solids.</p>
+
+                    <div className="space-y-12">
+                        {/* 0-6m Section */}
+                        <section>
+                            <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-6 border-b border-slate-100 pb-2">Phase 1: 0–6 Months</h3>
+                            <div className="bg-amber-50 border-2 border-amber-200 rounded-[2.5rem] p-8">
+                                <div className="flex items-center gap-3 mb-4 text-amber-900">
+                                    <Icon name="shield-alert" size={24} />
+                                    <h4 className="text-xl font-bold">{NutritionData.infantSafety.zeroToSix.danger}</h4>
+                                </div>
+                                <p className="text-sm text-amber-800 leading-relaxed mb-6">{NutritionData.infantSafety.zeroToSix.details}</p>
+                                <div className="bg-white/50 p-4 rounded-xl text-xs font-bold text-amber-900 italic">
+                                    Crucial: {NutritionData.infantSafety.zeroToSix.instruction}
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* 6-12m Section */}
+                        <section>
+                            <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-6 border-b border-slate-100 pb-2">Phase 2: 6–12 Months Safety</h3>
+                            <div className="grid gap-4">
+                                {NutritionData.infantSafety.sixToTwelve.hazards.map((h, i) => (
+                                    <div key={i} className="bg-white border border-slate-100 p-6 rounded-3xl flex gap-6 items-start">
+                                        <div className="w-12 h-12 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center shrink-0">
+                                            <Icon name="x-circle" />
+                                        </div>
+                                        <div>
+                                            <h5 className="font-bold text-slate-900 mb-1 text-lg">{h.name}: <span className="text-red-600">{h.risk}</span></h5>
+                                            <p className="text-sm text-slate-500 leading-relaxed">{h.why}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        {/* Meal Ideas */}
+                        <section>
+                            <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-6 border-b border-slate-100 pb-2">First Meal Blueprints</h3>
+                            <div className="grid gap-6">
+                                {NutritionData.meals.map((m, i) => (
+                                    <div key={i} className="bg-emerald-900 text-white p-8 rounded-[3rem] relative overflow-hidden">
+                                        <div className="absolute top-0 right-0 p-6 opacity-10"><Icon name="utensils" size={80}/></div>
+                                        <h4 className="text-2xl font-bold mb-2">{m.title}</h4>
+                                        <div className="inline-block px-3 py-1 bg-emerald-500 rounded-lg text-[10px] font-black uppercase mb-4">{m.nutrients}</div>
+                                        <p className="text-emerald-100 text-sm leading-relaxed">{m.bio}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            );
+
+            const PremiumView = () => (
+                <div className="max-w-4xl mx-auto px-6 py-12 animate-fade-in">
+                    <BackButton onClick={() => navigate('home')} />
+                    <div className="grid md:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <span className="text-[10px] font-black text-indigo-500 uppercase tracking-widest mb-4 block">Membership</span>
+                            <h2 className="text-5xl font-black text-slate-900 mb-6 tracking-tight leading-none">The Future of <br/> Your Family.</h2>
+                            <p className="text-slate-500 text-lg mb-10 leading-relaxed">Join 120,000+ parents who use our Pro suite to eliminate the "anxiety gap" in the first year.</p>
+                            <ul className="space-y-6">
+                                <li className="flex gap-4">
+                                    <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0"><Icon name="message-circle" /></div>
+                                    <div><p className="font-bold text-sm">24/7 Pediatrician Access</p><p className="text-xs text-slate-400">Direct WhatsApp line to qualified consultants.</p></div>
+                                </li>
+                                <li className="flex gap-4">
+                                    <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0"><Icon name="bar-chart-3" /></div>
+                                    <div><p className="font-bold text-sm">Growth AI Analysis</p><p className="text-xs text-slate-400">Scan diapers and photos for digestive insights.</p></div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div className="bg-white rounded-[4rem] p-12 border-4 border-slate-900 shadow-2xl relative">
+                            <div className="absolute -top-4 right-8 bg-indigo-600 text-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest rotate-6">7-Day Free Trial</div>
+                            <div className="text-center mb-10">
+                                <div className="text-6xl font-black text-slate-900">$12.99</div>
+                                <div className="text-xs font-bold text-slate-400 uppercase mt-2">Billed Monthly</div>
+                            </div>
+                            <button className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-indigo-600 transition-all shadow-xl">Activate My Trial</button>
+                            <p className="text-[10px] text-center text-slate-400 mt-6 font-medium">Secured by SSL and Bank-Level encryption.</p>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            // --- Routing Logic ---
+
+            const renderPage = () => {
+                switch(view.page) {
+                    case 'home': return <HomeView />;
+                    case 'sleep-training': return <SleepTrainingView />;
+                    case 'solids': return <NutritionView />;
+                    case 'premium': return <PremiumView />;
+                    default: return <HomeView />;
+                }
+            };
+
+            return (
+                <div className="min-h-screen">
+                    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+                        <div className="max-w-4xl mx-auto px-6 h-20 flex justify-between items-center">
+                            <div onClick={() => navigate('home')} className="flex items-center gap-3 cursor-pointer group">
+                                <div className="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center text-white transition-transform group-hover:rotate-6 shadow-lg shadow-indigo-600/20">
+                                    <Icon name="baby" size={24} />
+                                </div>
+                                <span className="font-black text-2xl tracking-tighter uppercase italic text-slate-900">Nurture</span>
+                            </div>
+                            <button onClick={() => navigate('premium')} className="bg-indigo-50 text-indigo-600 px-5 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-indigo-100 hover:bg-indigo-600 hover:text-white transition-all">Go Pro</button>
+                        </div>
+                    </nav>
+                    {renderPage()}
+                </div>
+            );
+        };
+
+        // --- UI Partials ---
+
+        const NavCard = ({ title, desc, icon, color, onClick }) => (
+            <button 
+                onClick={onClick}
+                className="text-left bg-white p-8 rounded-[2.5rem] border border-slate-100 hover:border-indigo-200 transition-all group active:scale-[0.98] shadow-sm hover:shadow-xl hover:shadow-indigo-500/5"
+            >
+                <div className={`w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform ${color}`}>
+                    <Icon name={icon} size={28} />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2 leading-tight tracking-tight">{title}</h3>
+                <p className="text-sm text-slate-500 leading-relaxed">{desc}</p>
+                <div className="mt-6 flex items-center text-[10px] font-black text-indigo-600 uppercase tracking-[0.2em] gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    Access Research <Icon name="chevron-right" size={14} />
+                </div>
+            </button>
+        );
+
+        const BackButton = ({ onClick }) => (
+            <button onClick={onClick} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-indigo-600 mb-10 transition">
+                <Icon name="chevron-left" size={14} /> Back to Dashboard
+            </button>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
